@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Spotlight from "@/components/Spotlight";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,9 +24,15 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full">
-        {children}
-      </body>
+      <body className="relative overflow-x-hidden bg-[#0d1117] text-white">
+
+  <Spotlight />
+
+  <main className="relative z-10">
+    {children}
+  </main>
+
+</body>
     </html>
   );
 }

@@ -3,18 +3,7 @@
 import { motion } from "framer-motion";
 
 const skills = [
-  "HTML",
-  "CSS",
-  "JavaScript",
-  "",
-  "Next.js",
-  "Tailwind CSS",
-  "Python",
-  "Django",
-  "SQL",
-  "Machine Learning",
-  "Git",
-  "GitHub",
+  "Python","Django","AI","ML","Data Science","Scikit-learn","Pandas","Numpy", "HTML", "CSS", "RAG", "LLM",
 ];
 
 export default function Skills() {
@@ -31,8 +20,16 @@ export default function Skills() {
           transition={{ duration: 0.7 }}
           className="text-5xl font-bold text-center mb-16"
         >
-          My Skills
+          What I work with
+          
         </motion.h2>
+        
+        <motion.p
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+          className="text-1xl  text-center mb-16"
+        >A comprehensive overview of my technical skills and technologies i work with</motion.p>
 
         <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
 

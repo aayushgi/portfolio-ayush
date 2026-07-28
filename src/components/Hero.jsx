@@ -153,15 +153,15 @@ export default function Hero() {
           </motion.div>
 
           <motion.div variants={itemVariants} className="mt-8 flex justify-center gap-6">
-            <motion.a href="https://github.com/YOUR_GITHUB" target="_blank" rel="noopener noreferrer" whileHover={{ y: -5, scale: 1.12, rotate: -6 }} whileTap={{ scale: 0.95 }} className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-lg text-gray-300">
+            <motion.a href="https://github.com/aayushgi" target="_blank" rel="noopener noreferrer" whileHover={{ y: -5, scale: 1.12, rotate: -6 }} whileTap={{ scale: 0.95 }} className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-lg text-gray-300">
               <FaGithub />
             </motion.a>
 
-            <motion.a href="https://linkedin.com/in/YOUR_LINKEDIN" target="_blank" rel="noopener noreferrer" whileHover={{ y: -5, scale: 1.12, rotate: 6 }} whileTap={{ scale: 0.95 }} className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-lg text-gray-300">
+            <motion.a href="https://www.linkedin.com/in/ayush-saxena-69b554278/" target="_blank" rel="noopener noreferrer" whileHover={{ y: -5, scale: 1.12, rotate: 6 }} whileTap={{ scale: 0.95 }} className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-lg text-gray-300">
               <FaLinkedin />
             </motion.a>
 
-            <motion.a href="mailto:YOUR_EMAIL@gmail.com" whileHover={{ y: -5, scale: 1.12, rotate: -6 }} whileTap={{ scale: 0.95 }} className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-lg text-gray-300">
+            <motion.a href="mailto:mrayushsaxena09@gmail.com" whileHover={{ y: -5, scale: 1.12, rotate: -6 }} whileTap={{ scale: 0.95 }} className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-lg text-gray-300">
               <FaEnvelope />
             </motion.a>
           </motion.div>
@@ -184,10 +184,6 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      <motion.a href="#about" initial={{ opacity: 0 }} animate={{ opacity: 1, y: [0, 8, 0] }} transition={{ opacity: { delay: 1 }, y: { duration: 1.8, repeat: Infinity } }} className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-500 hover:text-cyan-300 transition-colors z-20">
-        <span className="text-xs uppercase tracking-[3px]">Scroll</span>
-        <FaArrowDown className="text-sm" />
-      </motion.a>
     </section>
   );
 }
