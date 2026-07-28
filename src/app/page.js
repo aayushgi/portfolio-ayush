@@ -11,7 +11,7 @@ export default function Home() {
     <>
       <Navbar />
 
-      <main >
+      <main className="pt-20" >
         <Hero />
         <About />
         <Skills />
