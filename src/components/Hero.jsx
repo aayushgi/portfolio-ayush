@@ -203,7 +203,7 @@ export default function Hero() {
             style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "1rem", marginTop: "2rem" }}
           >
             <motion.a
-              href="/Resume.pdf"
+              href="/resume.pdf"
               download
               whileHover={{ y: -4, scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
