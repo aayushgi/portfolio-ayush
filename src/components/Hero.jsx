@@ -2,23 +2,11 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { FaGithub, FaLinkedin, FaEnvelope, FaArrowDown } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
 import Image from "next/image";
 
 const STACK = ["Django", "Python", "AI/ML", "Data Science", "Data Analytics"];
 const ROLES = ["Full Stack Developer", "AI/ML Enthusiast", "Data Science", "Problem Solver"];
-
-const PARTICLES = Array.from({ length: 36 }, (_, i) => {
-  const seed = i * 137.5;
-  const left = seed % 100;
-  const top = (seed * 1.7) % 100;
-  const size = 2 + (i % 4);
-  const duration = 6 + (i % 5) * 1.4;
-  const delay = (i % 6) * 0.5;
-  const hue = i % 3;
-  return { id: i, left, top, size, duration, delay, hue };
-});
-const PARTICLE_COLORS = ["bg-cyan-400/50", "bg-blue-400/50", "bg-fuchsia-400/40"];
 
 const containerVariants = {
   hidden: {},
@@ -64,10 +52,14 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen overflow-hidden bg-[#0a0e14] text-white"
-      style={{ paddingTop: "var(--nav-height)", scrollMarginTop: "var(--nav-height)" }}
+      className="relative min-h-screen overflow-hidden text-white"
+      style={{
+        backgroundColor: "#0a0e14",
+        paddingTop: "var(--nav-height)",
+        scrollMarginTop: "var(--nav-height)",
+      }}
     >
-      {/* Background effects (z-0) */}
+      {/* Background effects — same theme as Projects / Contact / Skills / About */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <motion.div
           className="absolute top-20 left-6 sm:left-10 h-[220px] sm:h-[320px] lg:h-[420px] w-[220px] sm:w-[320px] lg:w-[420px] rounded-full bg-cyan-500/20 blur-[80px] sm:blur-[120px] lg:blur-[140px]"
@@ -89,101 +81,266 @@ export default function Hero() {
             maskImage: "radial-gradient(ellipse 80% 60% at 50% 20%, black 40%, transparent 90%)",
           }}
         />
-        {/* Particles */}
-        {PARTICLES.map((p) => (
-          <motion.span
-            key={p.id}
-            className={`absolute rounded-full ${PARTICLE_COLORS[p.hue]}`}
-            style={{ left: `${p.left}%`, top: `${p.top}%`, width: p.size, height: p.size }}
-            animate={{ y: [0, -22, 0], x: [0, p.hue === 0 ? 8 : -8, 0], opacity: [0.18, 0.9, 0.18] }}
-            transition={{ duration: p.duration, delay: p.delay, repeat: Infinity, ease: "easeInOut" }}
-          />
-        ))}
       </div>
 
-      {/* Main content (z-10) */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-12 lg:px-32 min-h-[calc(100vh-80px)] grid grid-cols-1 lg:grid-cols-2 place-items-center gap-10 sm:gap-16">
+      {/* Main content */}
+      <div
+        className="relative z-10 grid grid-cols-1 lg:grid-cols-2 place-items-center"
+        style={{
+          maxWidth: "1280px",
+          marginLeft: "auto",
+          marginRight: "auto",
+          paddingLeft: "1.5rem",
+          paddingRight: "1.5rem",
+          minHeight: "calc(100vh - 80px)",
+          gap: "3rem",
+        }}
+      >
         {/* Left Column */}
-        <motion.div variants={containerVariants} initial="hidden" animate="show" className="flex flex-col items-center text-center w-full">
-          <motion.div variants={itemVariants} whileHover={{ scale: 1.04 }} className="mt-12 inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 sm:px-4 py-1.5 shadow-[0_0_20px_-5px_rgba(34,211,238,0.5)]">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate="show"
+          style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", width: "100%" }}
+        >
+          <motion.div
+            variants={itemVariants}
+            whileHover={{ scale: 1.04 }}
+            style={{
+              marginTop: "3rem",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "0.5rem",
+              borderRadius: "9999px",
+              border: "1px solid #3f3f46",
+              backgroundColor: "#18181b",
+              padding: "0.4rem 1rem",
+            }}
+          >
             <span className="relative flex h-1.5 w-1.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-cyan-400" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
+              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-white" />
             </span>
-            <p className="uppercase tracking-[4px] text-cyan-300 text-xs sm:text-sm font-semibold px-4 py-2">Welcome to my portfolio</p>
-          </motion.div>
-
-          <motion.h1 variants={itemVariants} className="text-4xl sm:text-6xl lg:text-8xl font-black leading-none mt-6 tracking-tight">
-            <span className="block text-white drop-shadow-[0_0_20px_rgba(56,189,248,0.12)]">AYUSH</span>
-            <motion.span className="block bg-gradient-to-r from-cyan-300 via-blue-400 to-fuchsia-400 bg-clip-text text-transparent bg-[length:200%_auto]" animate={{ backgroundPosition: ["0% center", "200% center"] }} transition={{ duration: 6, repeat: Infinity, ease: "linear" }}>
-              SAXENA
-            </motion.span>
-          </motion.h1>
-
-          <motion.div variants={itemVariants} className="mt-6 h-14 flex items-center justify-center">
-            <p className="text-lg sm:text-2xl lg:text-3xl text-gray-200 font-semibold flex items-center">
-              <span className="bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">{typedRole}</span>
-              <span className="ml-2 inline-block w-[3px] h-7 bg-cyan-300 animate-pulse" />
+            <p style={{ color: "#d4d4d8", fontSize: "0.75rem", fontWeight: 600, textTransform: "uppercase", letterSpacing: "3px" }}>
+              Welcome to my portfolio
             </p>
           </motion.div>
 
-          <motion.div variants={containerVariants} initial="hidden" animate="show" className="flex flex-wrap justify-center gap-2.5 mt-4">
+          <motion.h1
+            variants={itemVariants}
+            className="font-black leading-none tracking-tight"
+            style={{ fontSize: "clamp(2.5rem, 8vw, 6rem)", marginTop: "1.5rem" }}
+          >
+            <span style={{ display: "block", color: "#ffffff" }}>AYUSH</span>
+            <span style={{ display: "block", color: "#ffffff" }}>SAXENA</span>
+          </motion.h1>
+
+          <motion.div variants={itemVariants} style={{ marginTop: "1.5rem", height: "3.5rem", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <p style={{ fontSize: "1.5rem", fontWeight: 600, color: "#d4d4d8", display: "flex", alignItems: "center" }}>
+              <span>{typedRole}</span>
+              <span
+                style={{
+                  marginLeft: "0.5rem",
+                  display: "inline-block",
+                  width: "3px",
+                  height: "1.75rem",
+                  backgroundColor: "#ffffff",
+                }}
+                className="animate-pulse"
+              />
+            </p>
+          </motion.div>
+
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate="show"
+            style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0.65rem", marginTop: "1.5rem" }}
+          >
             {STACK.map((tech) => (
-              <motion.span key={tech} variants={itemVariants} whileHover={{ scale: 1.08, y: -3 }} className="group flex items-center gap-1.5 text-sm sm:text-sm font-medium text-gray-200 bg-white/[0.04] border border-white/10 rounded-full px-3 py-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-cyan-400 to-blue-400 group-hover:scale-125 transition-transform" />
+              <motion.span
+                key={tech}
+                variants={itemVariants}
+                whileHover={{ scale: 1.08, y: -3 }}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.4rem",
+                  fontSize: "0.9rem",
+                  fontWeight: 500,
+                  color: "#d4d4d8",
+                  backgroundColor: "#18181b",
+                  border: "1px solid #3f3f46",
+                  borderRadius: "9999px",
+                  padding: "0.4rem 0.9rem",
+                }}
+              >
+                <span style={{ height: "6px", width: "6px", borderRadius: "9999px", backgroundColor: "#ffffff" }} />
                 {tech}
               </motion.span>
             ))}
           </motion.div>
 
-          <motion.p variants={itemVariants} className="mt-6 max-w-xl text-sm sm:text-lg leading-7 text-gray-400 px-4">
+          <motion.p
+            variants={itemVariants}
+            style={{
+              marginTop: "1.5rem",
+              maxWidth: "560px",
+              fontSize: "1.05rem",
+              lineHeight: "1.8",
+              color: "#a1a1aa",
+              paddingLeft: "1rem",
+              paddingRight: "1rem",
+            }}
+          >
             Passionate about Data Science, Machine Learning, and Full-Stack Web Development.
             I build intelligent, data-driven applications using Python, Django, SQL, React,
             and modern AI technologies to solve real-world problems with clean, scalable solutions.
           </motion.p>
 
-          <motion.div variants={itemVariants} className="mt-8 flex flex-wrap justify-center gap-4">
-            <motion.a href="/resume.pdf" download whileHover={{ y: -4, scale: 1.03 }} whileTap={{ scale: 0.98 }} className="group relative inline-flex items-center gap-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600 px-6 py-3 sm:px-8 sm:py-4 text-base sm:text-lg font-semibold text-white shadow-xl">
-              <span>Download Resume</span>
+          <motion.div
+            variants={itemVariants}
+            style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "1rem", marginTop: "2rem" }}
+          >
+            <motion.a
+              href="/resume.pdf"
+              download
+              whileHover={{ y: -4, scale: 1.03 }}
+              whileTap={{ scale: 0.98 }}
+              className="font-semibold"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "1rem",
+                borderRadius: "1rem",
+                backgroundColor: "#ffffff",
+                color: "#000000",
+                padding: "1rem 2rem",
+                fontSize: "1rem",
+              }}
+            >
+              Download Resume
             </motion.a>
 
-            <motion.a href="#contact" whileHover={{ y: -4, scale: 1.03 }} whileTap={{ scale: 0.98 }} className="inline-flex items-center gap-3 rounded-2xl border border-cyan-400/40 bg-white/5 backdrop-blur-md px-6 py-3 sm:px-8 sm:py-4 text-base sm:text-lg font-semibold text-white">
-              <span>Contact Me</span>
+            <motion.a
+              href="#contact"
+              whileHover={{ y: -4, scale: 1.03 }}
+              whileTap={{ scale: 0.98 }}
+              className="font-semibold"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.75rem",
+                borderRadius: "1rem",
+                border: "1px solid #3f3f46",
+                backgroundColor: "#18181b",
+                color: "#ffffff",
+                padding: "1rem 2rem",
+                fontSize: "1rem",
+              }}
+            >
+              Contact Me
             </motion.a>
           </motion.div>
 
-          <motion.div variants={itemVariants} className="mt-8 flex justify-center gap-6">
-            <motion.a href="https://github.com/aayushgi" target="_blank" rel="noopener noreferrer" whileHover={{ y: -5, scale: 1.12, rotate: -6 }} whileTap={{ scale: 0.95 }} className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-lg text-gray-300">
-              <FaGithub />
-            </motion.a>
-
-            <motion.a href="https://www.linkedin.com/in/ayush-saxena-69b554278/" target="_blank" rel="noopener noreferrer" whileHover={{ y: -5, scale: 1.12, rotate: 6 }} whileTap={{ scale: 0.95 }} className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-lg text-gray-300">
-              <FaLinkedin />
-            </motion.a>
-
-            <motion.a href="mailto:mrayushsaxena09@gmail.com" whileHover={{ y: -5, scale: 1.12, rotate: -6 }} whileTap={{ scale: 0.95 }} className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-lg text-gray-300">
-              <FaEnvelope />
-            </motion.a>
+          <motion.div variants={itemVariants} style={{ display: "flex", justifyContent: "center", gap: "1.5rem", marginTop: "2rem" }}>
+            {[
+              { icon: <FaGithub />, href: "https://github.com/aayushgi" },
+              { icon: <FaLinkedin />, href: "https://www.linkedin.com/in/ayush-saxena-69b554278/" },
+              { icon: <FaEnvelope />, href: "mailto:mrayushsaxena09@gmail.com" },
+            ].map((item, i) => (
+              <motion.a
+                key={i}
+                href={item.href}
+                target={item.href.startsWith("http") ? "_blank" : undefined}
+                rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                whileHover={{ y: -5, scale: 1.12 }}
+                whileTap={{ scale: 0.95 }}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  width: "44px",
+                  height: "44px",
+                  borderRadius: "9999px",
+                  border: "1px solid #3f3f46",
+                  backgroundColor: "#18181b",
+                  color: "#ffffff",
+                  fontSize: "1.15rem",
+                }}
+              >
+                {item.icon}
+              </motion.a>
+            ))}
           </motion.div>
         </motion.div>
 
         {/* Right Column */}
-        <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0, y: [0, -12, 0] }} transition={{ opacity: { duration: 0.8 }, x: { duration: 0.8 }, y: { duration: 4, repeat: Infinity, ease: "easeInOut" } }} className="flex justify-center w-full mt-8 lg:mt-0">
-          <div className="relative">
-            <motion.div className="absolute -inset-4 rounded-[1.5rem] bg-gradient-to-tr from-cyan-500 via-blue-500 to-fuchsia-500 blur-2xl" animate={{ opacity: [0.18, 0.42, 0.18] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }} />
-            <motion.div className="absolute -inset-3 rounded-[1.5rem] border-2 border-dashed border-cyan-400/30" animate={{ rotate: 360 }} transition={{ duration: 22, repeat: Infinity, ease: "linear" }} />
+        <motion.div
+          initial={{ opacity: 0, x: 40 }}
+          animate={{ opacity: 1, x: 0, y: [0, -12, 0] }}
+          transition={{
+            opacity: { duration: 0.8 },
+            x: { duration: 0.8 },
+            y: { duration: 4, repeat: Infinity, ease: "easeInOut" },
+          }}
+          style={{ display: "flex", justifyContent: "center", width: "100%", marginTop: "2rem" }}
+        >
+          <div style={{ position: "relative" }}>
+            <motion.div
+              style={{
+                position: "absolute",
+                inset: "-16px",
+                borderRadius: "1.5rem",
+                background: "linear-gradient(to top right, #3f3f46, #71717a, #3f3f46)",
+                filter: "blur(30px)",
+              }}
+              animate={{ opacity: [0.2, 0.4, 0.2] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <motion.div
+              style={{
+                position: "absolute",
+                inset: "-12px",
+                borderRadius: "1.5rem",
+                border: "2px dashed rgba(255,255,255,0.2)",
+              }}
+              animate={{ rotate: 360 }}
+              transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
+            />
 
-            <div className="relative w-56 h-56 sm:w-72 sm:h-72 lg:w-96 lg:h-96 rounded-2xl p-[2px] shadow-2xl">
-              <div className="w-full h-full rounded-[calc(1.25rem-2px)] bg-[#0d1117] overflow-hidden">
-                <Image src="/Profile.jpeg" alt="Ayush Saxena" width={720} height={720} priority className="w-full h-full object-cover" />
+            <div
+              style={{
+                position: "relative",
+                width: "320px",
+                height: "320px",
+                borderRadius: "1rem",
+                padding: "2px",
+                boxShadow: "0 25px 50px -12px rgba(0,0,0,0.7)",
+              }}
+            >
+              <div
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  borderRadius: "calc(1rem - 2px)",
+                  backgroundColor: "#111111",
+                  overflow: "hidden",
+                }}
+              >
+                <Image
+                  src="/Profile.jpeg"
+                  alt="Ayush Saxena"
+                  width={720}
+                  height={720}
+                  priority
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                />
               </div>
             </div>
-
-
           </div>
         </motion.div>
       </div>
-
     </section>
   );
 }
