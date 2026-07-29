@@ -5,8 +5,7 @@ A modern and responsive developer portfolio built with Next.js, React, Tailwind 
 ## 🚀 Live Demo
 portfolio-ayush-azure.vercel.app
 
-## 📸 Preview
-(Add a screenshot here)
+
 
 ## ✨ Features
 - Responsive Design
