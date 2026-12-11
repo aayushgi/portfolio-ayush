@@ -4,6 +4,39 @@ import { useState } from "react";
 
 const projects = [
   {
+  title: "ScholarLens – AI Research Assistant",
+  description:
+    "An AI-powered research assistant that allows users to upload and query PDF documents using Retrieval-Augmented Generation (RAG). Built with semantic search, BGE-M3 embeddings, PostgreSQL with pgvector, Redis, and an LLM-powered question-answering pipeline.",
+  tech: [
+    "Python",
+    "FastAPI",
+    "RAG",
+    "LLMs",
+    "BGE-M3",
+    "PostgreSQL",
+    "pgvector",
+    "Redis",
+    "Ollama",
+    "React"
+  ],
+  github: "https://github.com/aayushgi/ScholarLens",
+  live: "#",
+},
+{
+  title: "ResumeIQ – AI Resume Analyzer",
+  description:
+    "An AI-powered resume analysis application that extracts and analyzes resume information using LLMs. Built with Streamlit and integrated with Groq API to process resume content and generate structured insights.",
+  tech: [
+    "Python",
+    "Streamlit",
+    "LLMs",
+    "Groq API",
+    "Resume Parsing"
+  ],
+  github: "https://github.com/aayushgi/AI_PRACTICE",
+  live: "#",
+},
+  {
     title: "Online Admission System",
     description:
       "A Django-based admission portal with student registration, admin dashboard, email integration, payment gateway and online application management.",
