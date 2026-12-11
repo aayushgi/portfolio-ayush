@@ -30,3 +30,5 @@ git clone https://github.com/aayushgi/portfolio.git
 cd portfolio
 npm install
 npm run dev
+
+this is test the repository

@@ -8,6 +8,7 @@ const navLinks = [
   { name: "About", href: "#about" },
   { name: "Skills", href: "#skills" },
   { name: "Projects", href: "#projects" },
+  { name: "Certificates", href: "#certificates" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -39,30 +40,29 @@ export default function Navbar() {
 
         {/* Desktop Menu */}
         <div className="flex items-center gap-4">
-  {/* Resume Button - Always Visible */}
-  <a
-    href="/resume.pdf"
-    className="font-medium"
-    style={{
-      borderRadius: "0.75rem",
-      backgroundColor: "#ffffff",
-      color: "#000000",
-      padding: "0.5rem 1.25rem",
-    }}
-  >
-    Resume
-  </a>
+          {/* Resume Button - Always Visible */}
+          <a
+            href="/resume.pdf"
+            className="font-medium"
+            style={{
+              borderRadius: "0.75rem",
+              backgroundColor: "#ffffff",
+              color: "#000000",
+              padding: "0.5rem 1.25rem",
+            }}
+          >
+            Resume
+          </a>
 
-  {/* Hamburger - Mobile Only */}
-  <button
-    onClick={() => setOpen(!open)}
-    className="md:hidden"
-    style={{ color: "#ffffff" }}
-  >
-    {open ? <X size={28} /> : <Menu size={28} />}
-  </button>
-</div>
-
+          {/* Hamburger - Mobile Only */}
+          <button
+            onClick={() => setOpen(!open)}
+            className="md:hidden"
+            style={{ color: "#ffffff" }}
+          >
+            {open ? <X size={28} /> : <Menu size={28} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}
