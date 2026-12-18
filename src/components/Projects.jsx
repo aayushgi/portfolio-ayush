@@ -2,40 +2,43 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 
+// live: null        => project deployed nahi hai (Live Demo button hidden)
+// demo: "link"      => Watch Demo button dikhega (video link)
+// featured: true    => "Featured" badge + cyan border
+// localOnly: true   => badge "Runs locally" dikhayega
 const projects = [
   {
-  title: "ScholarLens – AI Research Assistant",
-  description:
-    "An AI-powered research assistant that allows users to upload and query PDF documents using Retrieval-Augmented Generation (RAG). Built with semantic search, BGE-M3 embeddings, PostgreSQL with pgvector, Redis, and an LLM-powered question-answering pipeline.",
-  tech: [
-    "Python",
-    "FastAPI",
-    "RAG",
-    "LLMs",
-    "BGE-M3",
-    "PostgreSQL",
-    "pgvector",
-    "Redis",
-    "Ollama",
-    "React"
-  ],
-  github: "https://github.com/aayushgi/ScholarLens",
-  live: "#",
-},
-{
-  title: "ResumeIQ – AI Resume Analyzer",
-  description:
-    "An AI-powered resume analysis application that extracts and analyzes resume information using LLMs. Built with Streamlit and integrated with Groq API to process resume content and generate structured insights.",
-  tech: [
-    "Python",
-    "Streamlit",
-    "LLMs",
-    "Groq API",
-    "Resume Parsing"
-  ],
-  github: "https://github.com/aayushgi/AI_PRACTICE",
-  live: "#",
-},
+    title: "ScholarLens – AI Research Assistant",
+    description:
+      "An AI-powered research assistant that allows users to upload and query PDF documents using Retrieval-Augmented Generation (RAG). Built with semantic search, BGE-M3 embeddings, PostgreSQL with pgvector, Redis, and an LLM-powered question-answering pipeline.",
+    tech: [
+      "Python",
+      "FastAPI",
+      "RAG",
+      "LLMs",
+      "BGE-M3",
+      "PostgreSQL",
+      "pgvector",
+      "Redis",
+      "Ollama",
+      "React",
+    ],
+    github: "https://github.com/aayushgi/ScholarLens",
+    live: null,
+    demo: "", // <-- yahan YouTube (Unlisted) / Loom demo video ka link paste karo
+    featured: true,
+    localOnly: true,
+  },
+    {
+    title: "AttendAI – AI-Powered Multi-Face Attendance System",
+    description:
+      "An AI-powered attendance system built with Python, OpenCV, WebRTC, and Streamlit. Implements real-time multi-face detection and video processing to simplify attendance marking, with an interactive teacher dashboard and a one-click attendance workflow.",
+    tech: ["Python", "OpenCV", "WebRTC", "Streamlit", "Computer Vision"],
+    github: "https://github.com/aayushgi/AttendAI", 
+    live: null,
+    ongoing: true,
+  },
+  ,
   {
     title: "Online Admission System",
     description:
@@ -45,10 +48,19 @@ const projects = [
     live: "https://online-admission-system-l9f1.onrender.com",
   },
   {
-    title: "Mansik-Santulan(Student Wellness Analytics)",
+    title: "ResumeIQ – AI Resume Analyzer",
+    description:
+      "An AI-powered resume analysis application that extracts and analyzes resume information using LLMs. Built with Streamlit and integrated with Groq API to process resume content and generate structured insights.",
+    tech: ["Python", "Streamlit", "LLMs", "Groq API", "Resume Parsing"],
+    github: "https://github.com/aayushgi/ResumeIQ",
+    
+    live: "https://resumeiq-ayush.streamlit.app/",
+  },
+  {
+    title: "Mansik-Santulan (Student Wellness Analytics)",
     description:
       "Developed a Machine Learning-based Mental Health Prediction System that analyzes students' social media usage and lifestyle factors to predict potential mental health risks. Performed data preprocessing, exploratory data analysis (EDA), feature engineering, and trained classification models using Scikit-learn. Built an interactive web application using FastAPI for model inference and integrated a user-friendly frontend for real-time predictions.",
-    tech: ["Python", "Pandas", "Scikit-learn", "Numpy","FastAPI","Joblib"],
+    tech: ["Python", "Pandas", "Scikit-learn", "Numpy", "FastAPI", "Joblib"],
     github: "https://github.com/aayushgi/DS_Projects/tree/main/mansik_santulan",
     live: "https://mental-health-score-l954.onrender.com",
   },
@@ -60,15 +72,16 @@ const projects = [
     github: "https://github.com/aayushgi/movie-recommender.git",
     live: "https://movie-recommender-ayushgi.streamlit.app/",
   },
-  {
-    title: "Credit Wise Loan Approval",
-    description:
-      "Machine Learning model to predict loan approval using applicant details and financial features.",
-    tech: ["Python", "ML", "Logistic Regression"],
-    github: "https://github.com/aayushgi/Python_New/tree/master/ML%20Projects/credit_wise_loan_approval",
-    live: "#",
-  },
-  
+  ,
+  // {
+  //   title: "Credit Wise Loan Approval",
+  //   description:
+  //     "Machine Learning model to predict loan approval using applicant details and financial features.",
+  //   tech: ["Python", "ML", "Logistic Regression"],
+  //   github:
+  //     "https://github.com/aayushgi/Python_New/tree/master/ML%20Projects/credit_wise_loan_approval",
+  //   live: null,
+  // },
 ];
 
 export default function Projects() {
@@ -103,7 +116,8 @@ export default function Projects() {
             backgroundImage:
               "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
             backgroundSize: "56px 56px",
-            maskImage: "radial-gradient(ellipse 80% 60% at 50% 20%, black 40%, transparent 90%)",
+            maskImage:
+              "radial-gradient(ellipse 80% 60% at 50% 20%, black 40%, transparent 90%)",
           }}
         />
       </div>
@@ -139,9 +153,16 @@ export default function Projects() {
           />
         </motion.div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem", alignItems: "stretch" }}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "1.5rem",
+            alignItems: "stretch",
+          }}
+        >
           {projects.map((project, index) => (
-            <ProjectCard key={index} project={project} index={index} />
+            <ProjectCard key={project.title} project={project} index={index} />
           ))}
         </div>
       </div>
@@ -151,6 +172,15 @@ export default function Projects() {
 
 function ProjectCard({ project, index }) {
   const [expanded, setExpanded] = useState(false);
+  const isLive = Boolean(project.live);
+  const hasDemo = Boolean(project.demo);
+    const statusText = isLive
+    ? "● Live"
+    : project.ongoing
+    ? "In Progress"
+    : project.localOnly
+    ? "Runs locally"
+    : "Source available";
 
   return (
     <motion.div
@@ -162,12 +192,40 @@ function ProjectCard({ project, index }) {
       className="relative rounded-xl overflow-hidden border transition-all duration-300"
       style={{
         background: "linear-gradient(to bottom, #111111, #000000)",
-        borderColor: "#3f3f46",
+        borderColor: project.featured ? "#67e8f9" : "#3f3f46",
         width: "100%",
         boxSizing: "border-box",
         padding: "1.5rem",
       }}
     >
+      {/* Status badges */}
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginBottom: "0.75rem" }}>
+        {project.featured && (
+          <span
+            className="text-xs rounded-full"
+            style={{
+              backgroundColor: "rgba(103,232,249,0.15)",
+              color: "#67e8f9",
+              border: "1px solid #67e8f9",
+              padding: "0.15rem 0.6rem",
+            }}
+          >
+            ★ Featured
+          </span>
+        )}
+        <span
+          className="text-xs rounded-full"
+          style={{
+            backgroundColor: isLive ? "rgba(34,197,94,0.15)" : "rgba(161,161,170,0.15)",
+            color: isLive ? "#4ade80" : "#a1a1aa",
+            border: `1px solid ${isLive ? "#22c55e" : "#52525b"}`,
+            padding: "0.15rem 0.6rem",
+          }}
+        >
+          {statusText}
+        </span>
+      </div>
+
       <h3
         className="text-xl font-bold"
         style={{ color: "#ffffff", marginBottom: "0.75rem" }}
@@ -189,7 +247,14 @@ function ProjectCard({ project, index }) {
         {expanded ? "Read Less" : "Read More"}
       </button>
 
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginBottom: "1.25rem" }}>
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "0.5rem",
+          marginBottom: "1.25rem",
+        }}
+      >
         {project.tech.map((t, i) => (
           <span
             key={i}
@@ -206,7 +271,7 @@ function ProjectCard({ project, index }) {
         ))}
       </div>
 
-      <div style={{ display: "flex", gap: "0.75rem" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
         <a
           href={project.github}
           target="_blank"
@@ -226,27 +291,51 @@ function ProjectCard({ project, index }) {
           </svg>
           GitHub
         </a>
-        <a
-          href={project.live}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-sm rounded-lg transition-colors"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "0.5rem",
-            backgroundColor: "#ffffff",
-            color: "#000000",
-            padding: "0.5rem 1rem",
-          }}
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-            <polyline points="15 3 21 3 21 9" />
-            <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          Live Demo
-        </a>
+
+        {/* Live project -> Live Demo button */}
+        {isLive && (
+          <a
+            href={project.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm rounded-lg transition-colors"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "0.5rem",
+              backgroundColor: "#ffffff",
+              color: "#000000",
+              padding: "0.5rem 1rem",
+            }}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              <polyline points="15 3 21 3 21 9" />
+              <line x1="10" y1="14" x2="21" y2="3" />
+            </svg>
+            Live Demo
+          </a>
+        )}
+
+        {/* Not live but demo video available -> Watch Demo button */}
+        {!isLive && hasDemo && (
+          <a
+            href={project.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm rounded-lg transition-colors"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "0.5rem",
+              backgroundColor: "#ffffff",
+              color: "#000000",
+              padding: "0.5rem 1rem",
+            }}
+          >
+            ▶ Watch Demo
+          </a>
+        )}
       </div>
     </motion.div>
   );
