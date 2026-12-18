@@ -25,7 +25,7 @@ const projects = [
     ],
     github: "https://github.com/aayushgi/ScholarLens",
     live: null,
-    demo: "", // <-- yahan YouTube (Unlisted) / Loom demo video ka link paste karo
+    demo: "", 
     featured: true,
     localOnly: true,
   },
